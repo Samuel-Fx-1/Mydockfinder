@@ -1,11 +1,98 @@
-backups/
-state/
-*.log
+# ---------------------------------------------------------------------------
+# Local MyDockFinder distribution and personal setup artifacts
+# This repository contains scripts and documentation only. Never commit the
+# application payload, cracked/repacked files, backups, or machine state.
+# ---------------------------------------------------------------------------
+/MyDockFinder.v1.19/
+_Redist/
+/mac-theme-backup/
 changes-log.md
-*.reg
+/revert-mac-theme.ps1
+/.freebuff/
+
+# Local, machine-specific scripts from the original setup. The published kit
+# lives in scripts/Check-Setup.ps1, Setup-MacTheme.ps1, and Revert-MacTheme.ps1.
+/scripts/install-inter-font.ps1
+/scripts/repair-inter-font-registry.ps1
+/scripts/section2-apply.ps1
+/scripts/section5-apply.ps1
+/scripts/verify-section5.ps1
+/scripts/verify-windhawk.ps1
+
+# ---------------------------------------------------------------------------
+# Dependencies and build output
+# ---------------------------------------------------------------------------
+node_modules/
+bower_components/
+vendor/
+dist/
+build/
+out/
+bin/
+obj/
+coverage/
+.cache/
+.tmp/
+.temp/
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*.pid
+*.seed
+*.tsbuildinfo
+*.nupkg
+*.snupkg
+*.pdb
+*.cache
+
+# ---------------------------------------------------------------------------
+# Secrets and environment files
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.*.json
+appsettings.*.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+*.kdbx
+id_rsa*
+id_ed25519*
+
+# ---------------------------------------------------------------------------
+# Application binaries, archives, and unlicensed assets
+# ---------------------------------------------------------------------------
 *.exe
 *.dll
 *.sys
 *.msi
 *.zip
-.env
+*.7z
+*.rar
+*.ttf
+*.ttc
+*.otf
+*.woff
+*.woff2
+*.reg
+
+# ---------------------------------------------------------------------------
+# OS and editor noise
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
