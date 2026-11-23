@@ -90,6 +90,7 @@ function Get-RegistrySnapshot {
     }
     catch {
         # The key does not exist, so there is no original value to save.
+        Write-Verbose ("Registry path not found or not readable: {0}" -f $Path)
     }
 
     return [pscustomobject]$snapshot
@@ -121,6 +122,7 @@ function Save-StepBackup {
 }
 
 function Set-RegistryValue {
+    [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
     param(
         [Parameter(Mandatory = $true)][string]$Path,
         [Parameter(Mandatory = $true)][string]$Name,
@@ -188,6 +190,8 @@ function Invoke-RegistryStep {
 }
 
 function Test-DockPath {
+    param([Parameter(Mandatory = $false)][string]$DockPath)
+
     if ([string]::IsNullOrWhiteSpace($DockPath)) {
         Write-Log 'No -DockPath supplied. The appearance changes do not require it.'
         return
@@ -205,7 +209,7 @@ Write-Host 'Preview with -WhatIf before changing anything.'
 Write-Host 'This script never elevates itself.'
 Write-Log ("Setup started | admin={0} | whatif={1}" -f $script:IsAdmin, [bool]$isWhatIf)
 
-Test-DockPath
+Test-DockPath -DockPath $DockPath
 
 Invoke-RegistryStep -Step 'dark-mode' -Description 'Dark mode' -AdminRequired $false -Values @(
     @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'; Name = 'AppsUseLightTheme'; Value = [int]0; Type = 'DWord' },
