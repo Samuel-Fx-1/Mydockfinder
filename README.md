@@ -15,6 +15,33 @@ MyDockFinder must be bought and installed separately from its official Steam pag
 
 The MIT license in this repository covers **only this kit's scripts and documentation**. It does **not** cover MyDockFinder, which has its own terms and must be obtained from its official Steam page.
 
+## Demo
+
+A typical run looks like this:
+
+```powershell
+PS> .\scripts\Check-Setup.ps1
+== Windows ==
+Name                           : Microsoft Windows 11 Pro
+...
+== MyDockFinder ==
+Installed                      : Yes
+Detected from                  : Steam library
+Folder                         : C:\Program Files (x86)\Steam\steamapps\common\MyDockFinder
+
+PS> .\scripts\Setup-MacTheme.ps1 -WhatIf
+== Dark mode ==
+WHATIF set HKCU:\...\Personalize\AppsUseLightTheme = 0 (DWord)
+...
+
+PS> .\scripts\Revert-MacTheme.ps1 -WhatIf
+Preview complete. No settings were changed.
+```
+
+No screenshots are bundled with the kit; the scripts are console-based and print
+their progress. See `docs\MANUAL-STEPS.md` and `docs\TROUBLESHOOTING.md` for
+visual references of the dock settings.
+
 ## Requirements
 
 - Windows 11.
